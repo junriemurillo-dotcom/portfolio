@@ -1,0 +1,15 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor folders
+.vscode/
+.idea/
+
+# Dependencies and logs (if you add any tooling later)
+node_modules/
+*.log
+
+# Vercel local config
+.vercel
