@@ -1,12 +1,6 @@
-/* =========================================================
-   Quest Portfolio Stylesheet (retro RPG theme)
-   1. Themes & variables   2. Base   3. Layout helpers
-   4. Pixel box component  5. HUD / navigation
-   6. Title screen         7. Sections   8. Buttons, toasts
-   9. Animations           10. Media queries
-   ========================================================= */
+/*  Quest Portfolio Stylesheet (retro RPG theme) */
 
-/* ---------- 1. Themes & variables ---------- */
+/* 1. Themes & variables */
 :root {                              /* default: night mode */
   --bg: #1a1c2c;                     /* page background */
   --bg-alt: #20233a;                 /* alternate section background */
@@ -57,7 +51,7 @@
   --dirt: #8a5a3c;
 }
 
-/* ---------- 2. Base ---------- */
+/*  2. Base */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; scroll-padding-top: var(--hud-h); }
@@ -87,7 +81,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 }
 .skip-link:focus { top: 1rem; }
 
-/* ---------- 3. Layout helpers ---------- */
+/* 3. Layout helpers */
 .container { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
 .section { padding: 5.5rem 0; }
 .section-alt { background: var(--bg-alt); }
@@ -101,7 +95,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .section-title { font-size: clamp(1.3rem, 3.6vw, 2.1rem); color: var(--gold); text-shadow: var(--px) var(--px) 0 var(--drop); }
 .sub-title { font-size: .85rem; color: var(--gold); margin: 1.75rem 0 1rem; }
 
-/* ---------- 4. Pixel box component ---------- */
+/* 4. Pixel box component  */
 /* Thick border + inner shade + hard drop shadow = classic RPG window */
 .px-box {
   background: var(--panel);
@@ -112,7 +106,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
   padding: 1.4rem;
 }
 
-/* ---------- 5. HUD / navigation ---------- */
+/* 5. HUD / navigation */
 .hud {
   position: sticky; top: 0; z-index: 200;
   height: var(--hud-h);
@@ -172,7 +166,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .trophy-panel li.unlocked .t-name { color: var(--green); }
 .panel-hint { font-size: .85rem; color: var(--muted); margin-top: .75rem; }
 
-/* ---------- 6. Title screen ---------- */
+/* 6. Title screen */
 .title-screen {
   position: relative; overflow: hidden;
   min-height: calc(100vh - var(--hud-h)); min-height: calc(100svh - var(--hud-h));
@@ -256,7 +250,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
   animation: bob 1s steps(2) infinite;
 }
 
-/* ---------- 7. Sections ---------- */
+/* 7. Sections */
 /* About */
 .about-grid { display: grid; grid-template-columns: 330px 1fr; gap: 2.5rem; align-items: start; }
 
@@ -376,6 +370,33 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .footer { border-top: var(--px) solid var(--line); padding: 1.6rem 0; font-size: 1rem; color: var(--muted); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .back-top { font-family: var(--font-pixel); font-size: .58rem; color: var(--gold); }
+
+/*SoloLearn certificates (Badges Earned)*/
+.badges-title { font-size: .9rem; color: var(--gold); text-align: center; margin-top: 3.5rem; }
+.badges-sub { text-align: center; color: var(--muted); margin: .4rem 0 1.75rem; }
+.badges-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.px-box.badge-card { padding: 0; display: flex; flex-direction: column; transition: transform .15s; }
+.badge-card:hover { transform: translateY(-6px); }
+.badge-thumb { display: block; border-bottom: var(--px) solid var(--line); background: #fff; }
+.badge-thumb img { width: 100%; aspect-ratio: 900 / 636; object-fit: cover; }
+.badge-body { padding: 1.1rem 1.2rem 1.4rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+.badge-unlocked {
+  align-self: flex-start;
+  font-family: var(--font-pixel); font-size: .48rem;
+  background: var(--green); color: #1a1c2c; padding: .4rem .5rem;
+}
+[data-theme="day"] .badge-unlocked { background: #a7f070; }
+.badge-body h4 { font-family: var(--font-pixel); font-weight: 400; font-size: .72rem; line-height: 1.6; color: var(--gold); }
+.badge-meta { color: var(--text); }
+.badge-id { color: var(--muted); font-size: .95rem; margin-bottom: .5rem; }
+.badge-body .btn { margin-top: auto; align-self: flex-start; }
+
+@media (max-width: 992px) {
+  .badges-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .badges-grid { grid-template-columns: 1fr; }
+}
 
 /* ---------- 8. Buttons, toasts ---------- */
 .btn {
