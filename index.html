@@ -213,45 +213,45 @@
 
         <!-- SoloLearn certificates -->
         <h3 class="badges-title reveal"><span aria-hidden="true">🏅</span> Badges Earned</h3>
-        <p class="badges-sub reveal">Course certificates from SoloLearn</p>
+        <p class="badges-sub reveal">Course certificates from SoloLearn · click one to view it</p>
 
         <div class="badges-grid">
-          <article class="px-box badge-card reveal">
-            <a href="files/sololearn-html.pdf" target="_blank" rel="noopener" class="badge-thumb">
-              <img src="images/cert-html.jpg" alt="SoloLearn certificate: Introduction to HTML, awarded to Junrie Murillo" loading="lazy" width="900" height="636">
-            </a>
+          <article class="px-box badge-card reveal" data-title="Introduction to HTML" data-img="images/cert-html.jpg" data-date="30 Sep 2026" data-id="CC-OD1GGVNF" data-pdf="files/sololearn-html.pdf">
+            <button type="button" class="badge-thumb" data-open-cert aria-label="View the Introduction to HTML certificate">
+              <img src="images/cert-html.jpg" alt="SoloLearn certificate: Introduction to HTML, awarded to Junrie Murillo" loading="lazy" width="1400" height="990">
+            </button>
             <div class="badge-body">
               <p class="badge-unlocked">Badge Unlocked</p>
               <h4>Introduction to HTML</h4>
               <p class="badge-meta">SoloLearn · 30 Sep 2026</p>
               <p class="badge-id">ID: CC-OD1GGVNF</p>
-              <a href="files/sololearn-html.pdf" target="_blank" rel="noopener" class="btn btn-small">View Certificate ↗</a>
+              <button type="button" class="btn btn-small" data-open-cert>View Certificate</button>
             </div>
           </article>
 
-          <article class="px-box badge-card reveal">
-            <a href="files/sololearn-css.pdf" target="_blank" rel="noopener" class="badge-thumb">
-              <img src="images/cert-css.jpg" alt="SoloLearn certificate: Introduction to CSS, awarded to Junrie Murillo" loading="lazy" width="900" height="636">
-            </a>
+          <article class="px-box badge-card reveal" data-title="Introduction to CSS" data-img="images/cert-css.jpg" data-date="01 Oct 2026" data-id="CC-ZHK5RLAE" data-pdf="files/sololearn-css.pdf">
+            <button type="button" class="badge-thumb" data-open-cert aria-label="View the Introduction to CSS certificate">
+              <img src="images/cert-css.jpg" alt="SoloLearn certificate: Introduction to CSS, awarded to Junrie Murillo" loading="lazy" width="1400" height="990">
+            </button>
             <div class="badge-body">
               <p class="badge-unlocked">Badge Unlocked</p>
               <h4>Introduction to CSS</h4>
               <p class="badge-meta">SoloLearn · 01 Oct 2026</p>
               <p class="badge-id">ID: CC-ZHK5RLAE</p>
-              <a href="files/sololearn-css.pdf" target="_blank" rel="noopener" class="btn btn-small">View Certificate ↗</a>
+              <button type="button" class="btn btn-small" data-open-cert>View Certificate</button>
             </div>
           </article>
 
-          <article class="px-box badge-card reveal">
-            <a href="files/sololearn-javascript.pdf" target="_blank" rel="noopener" class="badge-thumb">
-              <img src="images/cert-javascript.jpg" alt="SoloLearn certificate: Introduction to JavaScript, awarded to Junrie Murillo" loading="lazy" width="900" height="636">
-            </a>
+          <article class="px-box badge-card reveal" data-title="Introduction to JavaScript" data-img="images/cert-javascript.jpg" data-date="05 Oct 2026" data-id="CC-JEONU884" data-pdf="files/sololearn-javascript.pdf">
+            <button type="button" class="badge-thumb" data-open-cert aria-label="View the Introduction to JavaScript certificate">
+              <img src="images/cert-javascript.jpg" alt="SoloLearn certificate: Introduction to JavaScript, awarded to Junrie Murillo" loading="lazy" width="1400" height="990">
+            </button>
             <div class="badge-body">
               <p class="badge-unlocked">Badge Unlocked</p>
               <h4>Introduction to JavaScript</h4>
               <p class="badge-meta">SoloLearn · 05 Oct 2026</p>
               <p class="badge-id">ID: CC-JEONU884</p>
-              <a href="files/sololearn-javascript.pdf" target="_blank" rel="noopener" class="btn btn-small">View Certificate ↗</a>
+              <button type="button" class="btn btn-small" data-open-cert>View Certificate</button>
             </div>
           </article>
         </div>
@@ -379,6 +379,22 @@
     </section>
   </main>
 
+  <!-- Certificate viewer (opens on the same page) -->
+  <dialog class="cert-modal" id="cert-modal" aria-labelledby="cert-modal-title">
+    <div class="cert-modal-box px-box">
+      <div class="cert-modal-head">
+        <h3 id="cert-modal-title">Certificate</h3>
+        <button type="button" class="hud-btn" id="cert-close" aria-label="Close certificate viewer">✕</button>
+      </div>
+      <img id="cert-modal-img" src="" alt="" width="1400" height="990">
+      <p class="cert-modal-meta" id="cert-modal-meta"></p>
+      <div class="cert-modal-actions">
+        <a id="cert-sololearn" class="btn btn-small btn-alt" href="https://www.sololearn.com" target="_blank" rel="noopener">View on SoloLearn ↗</a>
+        <a id="cert-download" class="btn btn-small" href="#" download>Download PDF</a>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Junrie D. Murillo · Thanks for playing!</p>
@@ -387,5 +403,6 @@
   </footer>
 
   <script src="js/script.js"></script>
+  <script src="js/certificates.js"></script>
 </body>
 </html>

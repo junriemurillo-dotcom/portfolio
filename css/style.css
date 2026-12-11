@@ -1,6 +1,11 @@
-/*  Quest Portfolio Stylesheet (retro RPG theme) */
+/* Quest Portfolio Stylesheet (retro RPG theme)
+   1. Themes & variables   2. Base   3. Layout helpers
+   4. Pixel box component  5. HUD / navigation
+   6. Title screen         7. Sections   8. Buttons, toasts
+   9. Animations           10. Media queries
+*/
 
-/* 1. Themes & variables */
+/*  1. Themes & variables */
 :root {                              /* default: night mode */
   --bg: #1a1c2c;                     /* page background */
   --bg-alt: #20233a;                 /* alternate section background */
@@ -51,7 +56,7 @@
   --dirt: #8a5a3c;
 }
 
-/*  2. Base */
+/* 2. Base */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; scroll-padding-top: var(--hud-h); }
@@ -81,7 +86,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 }
 .skip-link:focus { top: 1rem; }
 
-/* 3. Layout helpers */
+/*  3. Layout helpers */
 .container { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
 .section { padding: 5.5rem 0; }
 .section-alt { background: var(--bg-alt); }
@@ -95,7 +100,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .section-title { font-size: clamp(1.3rem, 3.6vw, 2.1rem); color: var(--gold); text-shadow: var(--px) var(--px) 0 var(--drop); }
 .sub-title { font-size: .85rem; color: var(--gold); margin: 1.75rem 0 1rem; }
 
-/* 4. Pixel box component  */
+/*  4. Pixel box component */
 /* Thick border + inner shade + hard drop shadow = classic RPG window */
 .px-box {
   background: var(--panel);
@@ -371,7 +376,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .back-top { font-family: var(--font-pixel); font-size: .58rem; color: var(--gold); }
 
-/*SoloLearn certificates (Badges Earned)*/
+/*  SoloLearn certificates (Badges Earned) */
 .badges-title { font-size: .9rem; color: var(--gold); text-align: center; margin-top: 3.5rem; }
 .badges-sub { text-align: center; color: var(--muted); margin: .4rem 0 1.75rem; }
 .badges-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
@@ -398,7 +403,30 @@ button { font: inherit; cursor: pointer; color: inherit; }
   .badges-grid { grid-template-columns: 1fr; }
 }
 
-/* ---------- 8. Buttons, toasts ---------- */
+/* Certificate thumbnails are buttons that open the viewer */
+button.badge-thumb { width: 100%; padding: 0; border: none; border-bottom: var(--px) solid var(--line); cursor: zoom-in; }
+button.badge-thumb img { transition: transform .2s; }
+button.badge-thumb:hover img { transform: scale(1.03); }
+.badge-thumb { overflow: hidden; }
+
+/* Certificate viewer (dialog) */
+.cert-modal {
+  padding: 0; border: none; background: transparent; color: var(--text);
+  width: min(920px, 94vw); max-height: 92vh; margin: auto; overflow: visible;
+}
+.cert-modal::backdrop { background: rgba(11, 12, 20, .85); }
+.cert-modal[open] { animation: toast-in .25s steps(4); }
+.cert-modal-box { max-height: 92vh; overflow-y: auto; }
+.cert-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.cert-modal-head h3 { font-size: .8rem; color: var(--gold); line-height: 1.6; }
+.cert-modal img { display: block; width: auto; max-width: 100%; height: auto; max-height: 62vh; margin: 0 auto; border: var(--px) solid var(--line); background: #fff; }
+.cert-modal-meta { color: var(--muted); margin: .9rem 0 1rem; }
+.cert-modal-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+body:has(.cert-modal[open]) { overflow: hidden; }
+.cert-nav { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-top: 1rem; }
+.cert-count { font-family: var(--font-pixel); font-size: .6rem; color: var(--gold); }
+
+/*  8. Buttons, toasts  */
 .btn {
   display: inline-block; font-family: var(--font-pixel); font-size: .68rem;
   padding: .95rem 1.3rem;
@@ -431,7 +459,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .5s steps(5), transform .5s steps(5); }
 .js .reveal.visible { opacity: 1; transform: none; }
 
-/* ---------- 9. Animations ---------- */
+/* 9. Animations */
 @keyframes blink   { 50% { opacity: 0; } }
 @keyframes nudge   { 50% { transform: translateX(3px); } }
 @keyframes bob     { 50% { transform: translateY(-4px); } }
@@ -447,7 +475,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
   .js .reveal { opacity: 1; transform: none; }
 }
 
-/* ---------- 10. Media queries ---------- */
+/*  10. Media queries  */
 /* Tablet (≤ 992px) */
 @media (max-width: 992px) {
   .nav-links { gap: 1.1rem; }
