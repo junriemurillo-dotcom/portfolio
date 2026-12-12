@@ -3,6 +3,9 @@
 A retro RPG-themed personal portfolio for **IT110 Web Systems and Technologies** at Caraga State University.
 
 🔗 **Live site:** https://junrie-murillo.vercel.app
+
+![Screenshot of the portfolio title screen](images/portfolio.png)
+
 👤 **Author:** Junrie D. Murillo · BSIT 3rd Year
 
 ## Concept
