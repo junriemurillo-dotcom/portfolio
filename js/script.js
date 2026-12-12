@@ -1,5 +1,4 @@
-/* =========================================================
-   Quest Portfolio Script
+/* Quest Portfolio Script
    1. Save data (localStorage)   2. Sound effects (Web Audio)
    3. XP, levels & achievements  4. Mobile menu
    5. Day/night mode             6. HUD + active nav link
@@ -7,14 +6,14 @@
    8. Dialogue box               9. Scroll reveal + skill bars
    10. Quest filter              11. Contact form
    12. Konami code               13. Footer year
-   ========================================================= */
+*/
 
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (sel) => document.querySelector(sel);
 
-  /* ---------- 1. Save data ---------- */
+  /* 1. Save data*/
   const SAVE_KEY = 'rpg-save';
   const load = () => {
     try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || { xp: 0, unlocked: [] }; }
@@ -23,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const save = (data) => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch (e) {} };
   const state = load();
 
-  /* ---------- 2. Sound effects (generated, no audio files) ---------- */
+  /* 2. Sound effects (generated, no audio files)*/
   let soundOn = false;
   let audioCtx = null;
   const soundBtn = $('#sound-btn');
@@ -60,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sfx.select();
   });
 
-  /* ---------- 3. XP, levels & achievements ---------- */
+  /*3. XP, levels & achievements*/
   const XP_PER_LEVEL = 60;
   const ACHIEVEMENTS = [
     { id: 'about',   icon: '👣', name: 'First Steps',   desc: 'Visit the About section' },
@@ -147,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* ---------- 4. Mobile menu ---------- */
+  /* 4. Mobile menu */
   const menuToggle = $('#menu-toggle');
   const navLinks = $('#nav-links');
   const setMenu = (open) => {
@@ -161,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') { setMenu(false); trophyPanel.hidden = true; trophyBtn.setAttribute('aria-expanded', 'false'); }
   });
 
-  /* ---------- 5. Day / night mode ---------- */
+  /* 5. Day / night mode  */
   const themeBtn = $('#theme-btn');
   const applyTheme = (theme) => {
     if (theme === 'day') root.dataset.theme = 'day';
@@ -178,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
     unlock('theme');
   });
 
-  /* ---------- 6. HUD shadow + active nav link ---------- */
+  /* 6. HUD shadow + active nav link */
   const sections = [...document.querySelectorAll('main section[id]')];
   const links = document.querySelectorAll('.nav-link');
   const onScroll = () => {
@@ -190,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- 7. Title screen ---------- */
+  /* 7. Title screen */
   // 7a. Twinkling stars
   const starBox = $('#stars');
   for (let i = 0; i < 70; i++) {
@@ -257,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (COLORS[ch]) { ctx.fillStyle = COLORS[ch]; ctx.fillRect(x, y, 1, 1); }
   }));
 
-  /* ---------- 8. Dialogue box (typewriter, multiple pages) ---------- */
+  /* 8. Dialogue box (typewriter, multiple pages) */
   const PAGES = [
     "Hi, traveler! I'm Junrie, a third-year BSIT student at Caraga State University. I build the part of the web people actually see and touch.",
     'My main class is Frontend Developer, with Web Designer as my subclass. I turn ideas and layouts into clean, responsive interfaces using HTML, CSS, JavaScript, and lately Vue and Nuxt.',
@@ -297,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (page === PAGES.length - 1) unlock('lore');
   });
 
-  /* ---------- 9. Scroll reveal, skill bars, section achievements ---------- */
+  /* 9. Scroll reveal, skill bars, section achievements */
   let dialogueStarted = false;
   const fillBars = (el) => el.querySelectorAll('.skill-bar span').forEach(b => { b.style.width = b.dataset.level + '%'; });
 
@@ -324,7 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.reveal').forEach(el => { el.classList.add('visible'); fillBars(el); });
   }
 
-  /* ---------- 10. Quest filter ---------- */
+  /* 10. Quest filter */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const quests = document.querySelectorAll('.quest');
   filterBtns.forEach(btn => {
@@ -339,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ---------- 11. Contact form ---------- */
+  /*11. Contact form */
   const form = $('#contact-form');
   const statusMsg = $('#form-status');
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -387,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* ---------- 12. Konami code: ↑ ↑ ↓ ↓ ← → ← → B A ---------- */
+  /* 12. Konami code: ↑ ↑ ↓ ↓ ← → ← → B A */
   const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   let konamiPos = 0;
   document.addEventListener('keydown', (e) => {
@@ -400,6 +399,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* ---------- 13. Footer year ---------- */
+  /*  13. Footer year  */
   $('#year').textContent = new Date().getFullYear();
 });
