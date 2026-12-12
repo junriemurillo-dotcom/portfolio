@@ -246,7 +246,13 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .menu-item.selected { color: var(--gold); }
 .menu-item.selected::before { content: '▶'; position: absolute; left: -1.5em; animation: nudge .6s steps(2) infinite; }
 
-.press-start { margin-top: 1.25rem; font-family: var(--font-pixel); font-size: .58rem; animation: blink 1.2s steps(2) infinite; }
+.press-start {
+  width: fit-content; margin: 1.25rem auto 0;
+  font-family: var(--font-pixel); font-size: .58rem; line-height: 1.6;
+  color: var(--text); background: var(--panel);
+  border: 3px solid var(--line); padding: .45rem .7rem;
+}
+.press-start::after { content: '_'; margin-left: .2em; animation: blink 1.2s steps(2) infinite; }
 
 .hero-sprite {
   position: absolute; z-index: 2; bottom: 56px; left: 10%;
